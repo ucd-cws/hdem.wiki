@@ -1,6 +1,4 @@
-## Historical Delta
-
-Table of contents:
+### Historical Delta Table of Contents:
 
  - [Project Overview](Overview)
  - Methods
