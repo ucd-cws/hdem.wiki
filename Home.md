@@ -2,11 +2,11 @@
 
 Table of contents:
 
- - Overview
+ - [Project Overview](Overview)
  - Methods
  - Tools
  - Steps
- - [Versions](versions)
+ - [Versions](Versions)
  - Notes
  - Slider
- - [People](people)
+ - [People](People)

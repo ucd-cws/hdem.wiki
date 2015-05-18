@@ -1,4 +1,4 @@
-##Project
+##Credits
 
 ####CWS
 - Andy Bell
@@ -8,8 +8,8 @@
 
 ####RMA
 - Sam 
--
+- ?
 
 ####SFEI
 - Steve Andrews
--
+- ?
