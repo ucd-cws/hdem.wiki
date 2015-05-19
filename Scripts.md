@@ -39,10 +39,9 @@ def half_parabola_depth(thalweg_pt, bank_pt, distance_between_pts):
 	return new_point
 
 ```
-
 Calculate area under a parabola curve
 
-```
+```python
 def parabola_area(point1, point2):
 	"""
 	Calculates area under a parabola curve between two points.
@@ -70,9 +69,9 @@ def parabola_area(point1, point2):
 =    
 ```
 
-Interveral for generating points between a parabola vertex and endpoint. 
+Interval for generating points between a parabola vertex and endpoint. 
 
-```
+```python
 def point_interval(point1, point2):
 	"""Interval  to create points based on the distance between the two input points"""
 	distance = TwoD_distance(point1, point2)
@@ -97,9 +96,9 @@ Script used by the TIN2ASCII tool to zip up the contents of the export folder co
 
 Chains together the functions in the parabola.py and near180.R scripts to find the closest points on each bank, creates parabola for both banks and generates points along the thalweg. 
 
-The ```def make_points() ``` function requires as inputs points that repersent the thalweg as well as evenly spaced points on both banks. The first step of the tool is to generate a near table for each thalweg point for all of the features nearby on the banks. The R scrip near180.R is then takes the closest point (assumed to be close to perpendicular to the near bank) and then searches for the closest feature on the opposite bank. It's a bit clumsy and not perfect but it was used since hard perpendicular cross sections caused issues since the thalweg location is an approximation. The near180.R script returns the necessary info for creating the parabolas - the XYZ of the thalweg, the XY of the close bank and the XY of the far bank. The banks represent the water edge and are given an elevation of zero in mean low lower water (MLLW_m) which is the tidal datum used for the bathymetry. The parabola points should generated before they are converted to a fixed datum. The parabola points are intially saved as a txt file and then exported to the output geodatabase supplied as the out put parameter. 
+The ```def make_points() ``` function requires as inputs points that representthe thalweg as well as evenly spaced points on both banks. The first step of the tool is to generate a near table for each thalweg point for all of the features nearby on the banks. The R scrip near180.R is then takes the closest point (assumed to be close to perpendicular to the near bank) and then searches for the closest feature on the opposite bank. It's a bit clumsy and not perfect but it was used since hard perpendicular cross-sections caused issues since the thalweg location is an approximation. The near180.R script returns the necessary info for creating the parabolas - the XYZ of the thalweg, the XY of the close bank and the XY of the far bank. The banks represent the water edge and are given an elevation of zero in mean low lower water (MLLW_m) which is the tidal datum used for the bathymetry. The parabola points should be generated before they are converted to a fixed datum. The parabola points are initially saved as a txt file and then exported to the output geodatabase supplied as the out put parameter. 
 
-The gen_parabolas.py script should only be run using the cmd line since there is no tool interface in ArcGIS. The paths to the input and output must be hard coded in the file. 
+The gen_parabolas.py script should only be run using the cmd line since there is no tool interface in ArcGIS. The paths to the input and output must be hard-coded in the file. 
 
 Usage: 
 
@@ -112,9 +111,9 @@ TODO: add to .pyt?
 
 #### spline.py
 
-Python script used to interpolate values along the thalweg line. Functionally limited - probably should rm from Master Branch. 
+Python script used to interpolate values along the thalweg line. Limited functionality - probably should rm from Master Branch. 
 
 
 ####Near180.R
 
-R script that  finds two closest points seperated by 180 degrees using a near table gerenated using ArcGIS create near table tool. This script should be set up to run using a python subproccess module.
+R script that  finds two closest points separated by 180 degrees using a near table generated using ArcGIS create near table tool. This script should be set up to run using a python subproccess module.
