@@ -5,11 +5,10 @@
 - Alison Whipple
 - Bill Fleenor
 - Mui Lay (CSTARS)
+- Alyssa Obester, CJ January, Alexa Terrell
 
 ####RMA
-- Sam 
-- ?
+- Sam Safran
 
 ####SFEI
 - Steve Andrews
-- ?
