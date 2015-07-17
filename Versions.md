@@ -1,15 +1,15 @@
-##Version History
+#Version History
 
-####Information about the numbering scheme
+##Information about the numbering scheme
 
 The version number scheme was a method to use release numbers to track the changes between different stages of the project. Systematic versioning of the data, tools, and products started in early spring of 2013 in order to keep track of the iterative steps of the DEM. The format of the versions is as follows: HDEM_v#r#_mmddyr where v is the version number and r is the revision number. In certain cases a letter was appended to the end of the version in order to differentiate between exports (ie: same geometry but using different tidal conversion surfaces). Versions numbers were changed when there was a significant alternation in methods or data. The delivery date was appended to the version folder name once the work on the version was finished. 
 
-####File location
+##File location
 
-All versions of the historical delta project can be found at X:\delta_dem on the CWS servers. Note: the tools and scripts are under GIT version control but the data and projects are not since the files are too large :(. For more information, see [Git repositories].(GitRepos)
+All versions of the historical delta project can be found at X:\delta_dem on the CWS servers. Note: the tools and scripts are under Git version control but the data and projects are not since the files are too large.
 
+##Versions
 
-####Versions
 - <b>v0</b> - initial data files from Mui Lay. Includes work up to meeting at RMA on 11/11/13. No elevation surface produced.
 
 - <b>v1</b> - First DEM sent to RMA. Used IDL script to generate parabolas that were built using the 100m cross-sections. Tidal range surface produced by SFEI. 
