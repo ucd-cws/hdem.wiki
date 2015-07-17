@@ -32,3 +32,4 @@ All versions of the historical delta project can be found at X:\delta_dem on the
 - <b>v6r3</b> - More tidal surfaces tested. Also, reduced constriction near Emmaton (Issue #39) and added tidal ponds and lakes back to TIN inputs
 - <b>v6r4</b> - <b>Production Run!!</b>
 - <b>v6r5</b> - Adjusted height of the marsh surface 
+- <b>USGS_v1r1</b> - Used USGS's 1866 raster for Suisun (not sure methods they used).
