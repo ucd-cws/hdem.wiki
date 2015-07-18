@@ -34,15 +34,27 @@ The upland and marsh plain features were from the natural levee footprints, natu
 Historical bathymetry sounding came from primary source historical navigational maps and navigational charts.
 
 Maps
- - Gibbes
- - Debris Commission
- - Suisun charts?
+- Gibbes 1850
+- Debris Commission (1908-13)
+- Ringgold 1850
+- Ringgold 1852
+- Cordell 1867 (U.S. Coast Survey)
+ 
+ 
+| Source | Year | Method | Number Soundings |
+| ------ | ---- | ------ | ---------------- |
+| Gibbes | 1850 | Spline Thalweg | 148      |
+| Debris Commision | 1913 | Spline Thalweg | 1570 |
+| Ringgold | 1850 | Spline Thalweg | 95 |
+| Ringgold | 1852 | Spline Thalweg | 402 |
+| Cordell H00935 | 1867 | Topo to Raster | 7089 |
+| Cordell Chart626 | 1867 | Topo to Raster | 4532 |
 
 
 ## Thalweg
 The historical river surveys generally only indicated the depth of the deepest part of the channel (the channel “thalweg”). Soundings were generally taken or adjusted by the surveyors to low water conditions.  Georeferenced points were snapped to a historical thalweg polyline. For smaller channels, the thalweg lines was approximated by creating a centerline halfway between the two banks.
 
-### Thalweg Interpolation
+##Thalweg Interpolation
 The historical soundings were snapped to the thalweg line (assumed to be the deepest part of the channel or middle of the channel if there was not any information). Each reach was dealt with separately for the interpolation. The thalweg lines were dissolved into major reaches (ie "San Joaquin below Sherman Island"). Islands that had data on both sides of the reaches were dealt with independently. The dissolved thalweg lines were all checked to ensure that the start of the line was at the downstream direction. If the line was not in the downstream direction, the entire line segment direction was flipped. The distance along the line was calculated for each snapped historical soundings using the start of the line as the origin. This result, the distance along the line plus depth was then exported to R to use as the inputs for a cubic spline to interpolate the values between the points. The cubic spline interpolation was needed since the historical soundings had an irregular distribution and there was large gaps without any sounding data. The cubic spline interpolation method was picked because it would smooth out some of the irregularity in the historical data. The function in R calculated the cubic spline best fit for the data for each reach. This equation was then used to predict the depth values every 10m along the reach. This result was then exported back to ArcGIS as table of reach distance and depths. In ArcGIS, the reach was converted to a series of regularly spaced points along the thalweg line spaced every 10m. The results for the cubic spline interpolation where then joined to the points using the distance field as the common join field. The end result of the cubic spline interpolation was a set of evenly spaced points with elevations that represent the interpolated thalweg values.
 
 ## Small channels
@@ -100,12 +112,12 @@ The interim data product turned the feature inputs (lines and points) into a TIN
 The flexibility of the TIN allows the elevation surface to rapidly be edited. Using the results for the hydrodynamic model to identify problem areas, the features that made up the TIN were altered or removed. The common problem areas included junctions or confluences, where the features had to be adjusted manually to fix artifacts from the TIN.
 
 ## Conveyance
-Attempted to fix conveyance by keeping the relative cross-sectional area constant (ie interpolation along the thalweg using cross-sectional area instead of absolute depth). This method was used to attempt to counter act the issue caused by setting the depths from the channel widths for medium-sized channels. Width depth regression sets depths without factoring in the neighboring conveyance. For example, in the natural world a river would have to be deeper (and with faster flows) at constrictions. The width-depth regression makes the depths shallower than the areas upstream and downstream of the constriction. The pinch points were preventing tidal flows from propagating naturally in certain areas of the model. Attempts were made to fix these area pragmatically but ultimately most of the areas were fixed by hand. 
+Attempted to fix conveyance by keeping the relative cross-sectional area constant (interpolation along the thalweg using cross-sectional area instead of absolute depth). This method was used to attempt to counter act the issue caused by setting the depths from the channel widths for medium-sized channels. Width depth regression sets depths without factoring in the neighboring conveyance. For example, in the natural world a river would have to be deeper (and with faster flows) at constrictions. The width-depth regression makes the depths shallower than the areas upstream and downstream of the constriction. The pinch points were preventing tidal flows from propagating naturally in certain areas of the model. Attempts were made to fix these area pragmatically but ultimately most of the areas were fixed by hand. 
 
 ##TIN conversion to ASCII
 
 TINs have limited use outside of GIS software. In order to use the elevation model in other programs, the TIN was converted to a 2 meter raster. The resolution of 2m was selected since that is the highest current resolution for parts of the present day elevation surface. In addition,  the raster cells needed to be small enough to capture the smallest channels (mininum channel width is 15m). A custom tool called TIN2ASCII was created to generate the raster and ASCII output.
 
-The modeling software (need the name) was only able to accept ASCII files with a max size of xxx? mb. The geotiff raster was split into chunks to order to be imported into the modeling software. The full geotiff was split into 25 rectangular blocks with 10m of overlap. Note: not all blocks have data since the full raster is split using the full raster bounding box.
+The modeling software was only able to proccess ASCII files with a max size limit. To deal with this, the geotiff raster was split into chunks to order to be imported into the modeling software. The full geotiff was split into 25 rectangular blocks with 10m of overlap. Note: not all blocks have data since the full raster is split using the full raster bounding box.
 
-The tool TIN2ASCII converts the TIN to a 2m GeoTiff which is then split into 25 blocks  GeoTiffs. These blocks are then converted to ASCIIs using ArcGIS's Raster to ASCII tool. By default, the name of the output files is the same as the input TIN. Each of the blocks are given a sequential numeric ID (block # 0 is the SW corner???). The tool can also zip up all of the ASCII blocks in a compressed zip file as the final step. Optional: the TIN2ASCII tool has the option to delete all intermediate products after the tool runs successfully. This option will delete the full geotiff, the geotiff blocks and the ascii blocks leaving only the final .zip and the original TIN. This was implemented since the intermediate products are quite large and unnecessary.
+The tool TIN2ASCII converts the TIN to a 2m GeoTiff which is then split into 25 blocks GeoTiffs. These blocks are then converted to ASCIIs using ArcGIS's Raster to ASCII tool. By default, the name of the output files is the same as the input TIN. Each of the blocks are given a sequential numeric ID (block # 0 is the SW corner). The tool can also zip up all of the ASCII blocks in a compressed zip file as the final step. Optional: the TIN2ASCII tool has the option to delete all intermediate products after the tool runs successfully. This option will delete the full geotiff, the geotiff blocks and the ASCII blocks leaving only the final .zip and the original TIN. This was implemented since the intermediate products are quite large and unnecessary.
