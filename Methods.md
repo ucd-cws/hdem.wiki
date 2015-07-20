@@ -1,7 +1,7 @@
 # Methods
 
 ## About
-General overview of the methods used to develop the digital elevation model (DEM or HDEM) for the historical Delta. This document is mostly intended to be used as a reference. See the technical reports and papers for a better description of the methods and overall purpose.
+Overview of the methods used to develop the digital elevation model (DEM or HDEM) for the historical Delta. This document is mostly intended to be used as a reference. See the technical reports and papers for a better description of the methods and overall purpose.
 
 ## Time Period
 The target time period for the historical delta elevation model was pre-development, which is the time before any major modification to the channel morphology or flow regimes in the Delta. Depending on the location in the Delta, the impact of hydraulic mining and other impacts started changing the bathymetry in the mid-to-late 1800s. The target year of the model was roughly 1850, even though some bathymetry data from later time periods was used in select areas.
@@ -15,7 +15,7 @@ The historical charts and maps were georeferenced using easily identifiable geog
 ## 2D Data
 The initial inputs in the historical delta elevational model were derived primarily for SFEI's work on documenting the historical habitats of the Delta. The work described the historical habitats of the Delta and created a 2D representation of major features in the Delta by digitizing historical maps and reviewing primary accounts of the early Delta landscape. 
 
-The primary source for most of the channels and levees came from SFEI's historical habitats project (Whipple et al. 2012).
+The primary source for most of the channels and levees came from the historical habitats project (Whipple et al. 2012).
 
 Features:
  - Channels (polygon)
@@ -27,8 +27,16 @@ Features:
    - footprint (polygons) 
  - Channel centerline (line)
 
-
+## Marsh Plain
 The upland and marsh plain features were from the natural levee footprints, natural levee crests and the tidal ponds/lakes layers (all from SFEI's historical Delta work). In addition a 25m buffer around all channels was included in order to force the marsh plan to have an elevation above the water surface (since the feature was set to the MHW elevation) even when there was not any mapped levees in the area. The actual marsh plain surface did not have any input features since we just let the TIN interpolation to take precedence. Tidal shed lines (similiar idea to a watershed) were added in certain areas to enforce drainage. The tidalshed lines were roughly digitized and given a negligible elevation (+0.05m) in order to control the drainage direction.
+
+## Using 2D data in the model
+The 2D data for the channels and features in the study extent had to be modified slightly in order to be included in the build of the elevation model. The common manipulation for the polygon inputs was to turn them into lines. These lines were then split into small segments (approx 100 - 200m long) and attributed with elevations. Using the original polygon features in the model would have set the entire area to one constant elevation. Splitting the feature into many small lines allows the elevation to change in small increments especially when converting the tidal datum to a fixed datum. 
+
+The other common issue that was dealt with the 2D data was spots where there were overlapping features that had different Z elevations. These spots caused a sharp break in the elevation model. For example, the levee polygons that touched the channel edges but the two features represented different elevations which made a sharp ridge rather than a natural slope between the values. The natural levees were clipped using a 25m buffer from the channels to ensure there were few conflicts. The leveecrests and polygons were then checked and manually fixed in problem areas by adjusting the levees.  
+
+##Tidal ponds/lakes 
+The tidal ponds and lakes polygons were converted to lines and split into small segments. This line was assumed to be the water edge (MLLW = 0). The interior of the ponds/lakes was created using a -10m buffer from the original polygons in order to create a basin in the elevational model. Due to a lack of data for bathymetry or average depths for these historical tidal ponds, the interior polygon was split into a segmented line and assigned an elevation of MLLW = -2m.  This means that the tidal ponds and lakes don't have any variation in profile and may poorly represent the storage volume of these features. 
 
 ## Bathymetry soundings
 Historical bathymetry sounding came from primary source historical navigational maps and navigational charts.
@@ -118,6 +126,6 @@ Attempted to fix conveyance by keeping the relative cross-sectional area constan
 
 TINs have limited use outside of GIS software. In order to use the elevation model in other programs, the TIN was converted to a 2 meter raster. The resolution of 2m was selected since that is the highest current resolution for parts of the present day elevation surface. In addition,  the raster cells needed to be small enough to capture the smallest channels (mininum channel width is 15m). A custom tool called TIN2ASCII was created to generate the raster and ASCII output.
 
-The modeling software was only able to proccess ASCII files with a max size limit. To deal with this, the geotiff raster was split into chunks to order to be imported into the modeling software. The full geotiff was split into 25 rectangular blocks with 10m of overlap. Note: not all blocks have data since the full raster is split using the full raster bounding box.
+The modeling software was only able to process ASCII files with a max size limit. To deal with this, the geotiff raster was split into chunks to order to be imported into the modeling software. The full geotiff was split into 25 rectangular blocks with 10m of overlap. Note: not all blocks have data since the full raster is split using the full raster bounding box.
 
 The tool TIN2ASCII converts the TIN to a 2m GeoTiff which is then split into 25 blocks GeoTiffs. These blocks are then converted to ASCIIs using ArcGIS's Raster to ASCII tool. By default, the name of the output files is the same as the input TIN. Each of the blocks are given a sequential numeric ID (block # 0 is the SW corner). The tool can also zip up all of the ASCII blocks in a compressed zip file as the final step. Optional: the TIN2ASCII tool has the option to delete all intermediate products after the tool runs successfully. This option will delete the full geotiff, the geotiff blocks and the ASCII blocks leaving only the final .zip and the original TIN. This was implemented since the intermediate products are quite large and unnecessary.

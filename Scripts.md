@@ -64,13 +64,11 @@ def point_interval(point1, point2):
 ```
 
 ##gen_parabolas.py
-
-Chains together the functions in the parabola.py and near180.R scripts to find the closest points on each bank, creates parabola for both banks and generates points along the thalweg. 
+This script chains together the functions in the parabola.py and near180.R to find the closest points on each bank, creates parabola for both banks and generates points along the thalweg. 
 
 The ```def make_points() ``` function requires as inputs points that represent the thalweg as well as evenly spaced points on both banks. The first step of the tool is to generate a near table for each thalweg point for all of the features nearby on the banks. The R scrip near180.R is then takes the closest point (assumed to be close to perpendicular to the near bank) and then searches for the closest feature on the opposite bank. It's a bit clumsy and not perfect but it was used since hard perpendicular cross-sections caused issues since the thalweg location is an approximation. The near180.R script returns the necessary info for creating the parabolas - the XYZ of the thalweg, the XY of the close bank and the XY of the far bank. The banks represent the water edge and are given an elevation of zero in mean low lower water (MLLW_m) which is the tidal datum used for the bathymetry. The parabola points should be generated before they are converted to a fixed datum. The parabola points are initially saved as a txt file and then exported to the output geodatabase supplied as the out put parameter. 
 
-The gen_parabolas.py script should only be run using the cmd line since there is no tool interface in ArcGIS. The paths to the input and output must be hard-coded in the file. 
+The gen_parabolas.py script should only be run using the cmd line since there is no tool interface in ArcGIS. The paths to the input and output are hard-coded in the file. 
 
 ##Near180.R
-
-R script that  finds two closest points separated by 180 degrees using a near table generated using ArcGIS create near table tool. This script should be set up to run using a python subproccess module.
+R script that finds two closest points separated by 180 degrees using a near table generated using ArcGIS create near table tool. This script should be set up to run using a python subproccess module.

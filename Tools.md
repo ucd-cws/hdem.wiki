@@ -1,4 +1,7 @@
-#Tools in HDEM.pyt
+#Tools
+
+## Python Toolbox
+All of the tool in the project are bundled in an ArcGIS python toolbox called HDEM.pyt. The toolbox includes tools that convert the features from tidal to fixed datums, builds TINs from features in a group with a common elevation field and packages up the TIN to an ASCII raster format to be used in the modeling software. 
 
 ## DeleteConversionFields 
 Removes fields that are in the input features that are in the reserved list. The field that are in the reserved list are added each time by the TidalDatumConversion tool and can't be overwritten.
