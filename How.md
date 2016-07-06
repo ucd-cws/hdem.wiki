@@ -78,4 +78,15 @@
 ## Export TIN to ASCII
 1. Select TIN to export (should be full extent TIN)
 2. Select a folder for the output location (should be empty)
-3. Tool will take some time to run since it converts the TIN to a raster, splits the raster into 25 chucks and then converts the raster chunks into ASCII format. 
+3. Tool will take some time to run since it converts the TIN to a raster, splits the raster into 25 chucks and then converts the raster chunks into ASCII format.
+
+## Create Parabolas from Thalweg and Banks
+1. Need thalweg points with depths (MLLW_m) at evenly spaced intervals and channel bank lines represented as vertices or evenly spaced sampled points.
+2. Change config.py to point to the paths for the rscript.exe and R library.
+3. Make sure the following R packages are install in the R library: plyr, dplyr, and foreign.
+4. Open the Parabolas tool
+5. Fill in the tool input boxes with the thalweg info and the bank points.
+6. Script will open up a command prompt to run the R scripts.
+7. If the parabolas are not connecting across the very large channels, you should change the search number in the script gen_parabolas.py - def NearTable().
+
+![make parabolas](img/makeParabolas.gif "Make Parabolas")
