@@ -43,16 +43,16 @@
  * Output raster = a spot to save the output
  * Output cell size = 100 meters
 
- ![conversion surface](img/conversion_surface.gif "Create a conversion surface from csv file")
+![conversion surface](img/conversion_surface.gif "Create a conversion surface from csv file")
 
- ## Add Values From A Conversion Field To Features
+## Add Values From A Conversion Field To Features
 
- 1. Make sure that you have a conversion surface created (needs both MHW and MLLW).
- 2. Open the HDEM toolbox.
- 3. Select Tidal Datum conversion
- 4. Add features that you want to add values from the conversion surface. The tool will figure out what surface to use by looking for an attribute named either MLLW_m or MHW_m. This can be ran in batch for multiple features at the same time.
- 5. Add the path to the MLLW surface raster and the MHW surface raster.
- 6. Check output. The tool should get the value of the appropriate surface at the location (WS), add it to the attribute table and calculate NAVD88 off the reference height of the feature. The source of the tidal datum is also added to the attribute table.
+1. Make sure that you have a conversion surface created (needs both MHW and MLLW).
+2. Open the HDEM toolbox.
+3. Select Tidal Datum conversion
+4. Add features that you want to add values from the conversion surface. The tool will figure out what surface to use by looking for an attribute named either MLLW_m or MHW_m. This can be ran in batch for multiple features at the same time.
+5. Add the path to the MLLW surface raster and the MHW surface raster.
+6. Check output. The tool should get the value of the appropriate surface at the location (WS), add it to the attribute table and calculate NAVD88 off the reference height of the feature. The source of the tidal datum is also added to the attribute table.
 
 ![add tidal datum](img/addTidalDatum.gif "Add tidal datum from surface")
 
