@@ -1,0 +1,64 @@
+# How to ...
+## Add the toolbox
+ 1. Download HDEM Toolbox
+
+ Clone the HDEM github repo [ucd-cws/hdem.git](https://github.com/ucd-cws/hdem.git) using git or just download the latest version [zipped toolbox](https://github.com/ucd-cws/hdem/archive/master.zip).
+
+ 2. Add HDEM toolbox to ArcMap session
+     1. Open the toolbox pane in the ArcMap session.
+     2. Right click in the pane to bring up menu.
+     3. Select add toolbox.
+     4. Navigate to location where HDEM toolbox was saved/installed.
+
+     ![Add Toolbox gif](img/add_toolbox.gif "Add HDEM toolbox")
+
+## Fix license extension issues
+1. Make sure that you have checked out the appropriate licenses for the required extension (likely '3D Analyst').
+
+2. Customize -> Extensions -> 3D Analyst
+
+
+![Check extensions gif](img/extension3d.gif "Checkout Extensions")
+
+
+## Create layer group and add in TIN inputs
+
+1. Create new layer group in the Table of Contents
+2. Rename layer group. Important not to include any spaces!
+3. Add points and line features that represent the various inputs into the TIN.
+
+![layer group](img/tin_inputs_group.gif "Create Layer Group for TIN inputs")
+
+## Create a "conversion surface" from CSV file
+1. Add csv file to ArcMap table of contents. Note: it is important not to have any spaces or illegal characters in the header of the csv file.
+2. Right click on the csv file in the table of contents.
+3. Select Display XY data
+    X field = Easting
+    Y field = Northing
+    Z field = <None>
+    CRS = NAD_1983_UTM_Zone_10N
+ 4. Event layer is added to map.
+ 5. Use the Natural Neighbor tool (spatial analyst) to convert the event layer into a raster surface by interpolating the values field.
+     Z value field = MHW or MLLW
+     Output raster = a spot to save the output
+     Output cell size = 100 meters
+
+ ![conversion surface](img/conversion_surface.gif "Create a conversion surface from csv file")
+
+ ## Add values from a conversion field to a features
+ 1. Make sure that you have a conversion surface created (needs both MHW and MLLW).
+ 2. Open the HDEM toolbox.
+ 3. Select Tidal Datum conversion
+ 4. Add features that you want to add values from the conversion surface. The tool will figure out what surface to use by looking for an attribute named either MLLW_m or MHW_m. This can be ran in batch for multiple features at the same time.
+ 5. Add the path to the MLLW surface raster and the MHW surface raster.
+ 6. Check output. The tool should get the value of the appropriate surface at the location (WS), add it to the attribute table and calculate NAVD88 off the reference height of the feature. The source of the tidal datum is also added to the attribute table.
+
+![add tidal datum](img/addTidalDatum.gif "Add tidal datum from surface")
+
+## Remove tidal datum from features
+1. Open HDEM toolbox
+2. Select the Delete Conversion fields tool
+3. Add the features that you want to remove the fields that get automatically added by the Tidal Datum conversion tool.
+3. Select the fields to delete (likely want to Select All).
+
+![remove tidal datum](img/rmTidalDatum.gif "Remove tidal datum attributes from feature")
