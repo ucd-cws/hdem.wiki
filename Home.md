@@ -3,7 +3,7 @@
 ##Table of Contents:
  - [Project Overview](Overview)
  - [Methods](Methods)
- - [How To Guide..](How)
+ - [How To Guide ...](How-To)
  - [Versions](Versions)
  - [Tools](Tools)
  - [Scripts](Scripts)
