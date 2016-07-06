@@ -12,7 +12,7 @@
 
      ![Add Toolbox gif](img/add_toolbox.gif "Add HDEM toolbox")
 
-## Fix license extension issues
+## Fix License Extension Issues
 1. Make sure that you have checked out the appropriate licenses for the required extension (likely '3D Analyst').
 
 2. Customize -> Extensions -> 3D Analyst
@@ -21,7 +21,7 @@
 ![Check extensions gif](img/extension3d.gif "Checkout Extensions")
 
 
-## Create layer group and add in TIN inputs
+## Create Layer Group and Add in TIN Inputs
 
 1. Create new layer group in the Table of Contents
 2. Rename layer group. Important not to include any spaces!
@@ -29,23 +29,24 @@
 
 ![layer group](img/tin_inputs_group.gif "Create Layer Group for TIN inputs")
 
-## Create a "conversion surface" from CSV file
+## Create a "Conversion Surface" from CSV File
 1. Add csv file to ArcMap table of contents. Note: it is important not to have any spaces or illegal characters in the header of the csv file.
 2. Right click on the csv file in the table of contents.
 3. Select Display XY data
-    X field = Easting
-    Y field = Northing
-    Z field = <None>
-    CRS = NAD_1983_UTM_Zone_10N
+    - X field = Easting
+    - Y field = Northing
+    - Z field = <None>
+    - CRS = NAD_1983_UTM_Zone_10N
  4. Event layer is added to map.
  5. Use the Natural Neighbor tool (spatial analyst) to convert the event layer into a raster surface by interpolating the values field.
-     Z value field = MHW or MLLW
-     Output raster = a spot to save the output
-     Output cell size = 100 meters
+     - Z value field = MHW or MLLW
+     - Output raster = a spot to save the output
+     - Output cell size = 100 meters
 
  ![conversion surface](img/conversion_surface.gif "Create a conversion surface from csv file")
 
- ## Add values from a conversion field to a features
+ ## Add Values From A Conversion Field To Features
+
  1. Make sure that you have a conversion surface created (needs both MHW and MLLW).
  2. Open the HDEM toolbox.
  3. Select Tidal Datum conversion
@@ -55,7 +56,7 @@
 
 ![add tidal datum](img/addTidalDatum.gif "Add tidal datum from surface")
 
-## Remove tidal datum from features
+## Remove Tidal Datum From Features
 1. Open HDEM toolbox
 2. Select the Delete Conversion fields tool
 3. Add the features that you want to remove the fields that get automatically added by the Tidal Datum conversion tool.
