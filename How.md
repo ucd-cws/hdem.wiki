@@ -33,15 +33,15 @@
 1. Add csv file to ArcMap table of contents. Note: it is important not to have any spaces or illegal characters in the header of the csv file.
 2. Right click on the csv file in the table of contents.
 3. Select Display XY data
-    - X field = Easting
-    - Y field = Northing
-    - Z field = <None>
-    - CRS = NAD_1983_UTM_Zone_10N
+    X field = Easting
+    Y field = Northing
+    Z field = <None>
+    CRS = NAD_1983_UTM_Zone_10N
  4. Event layer is added to map.
  5. Use the Natural Neighbor tool (spatial analyst) to convert the event layer into a raster surface by interpolating the values field.
-     - Z value field = MHW or MLLW
-     - Output raster = a spot to save the output
-     - Output cell size = 100 meters
+    Z value field = MHW or MLLW
+    Output raster = a spot to save the output
+    Output cell size = 100 meters
 
  ![conversion surface](img/conversion_surface.gif "Create a conversion surface from csv file")
 
