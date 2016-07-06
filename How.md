@@ -63,3 +63,19 @@
 3. Select the fields to delete (likely want to Select All).
 
 ![remove tidal datum](img/rmTidalDatum.gif "Remove tidal datum attributes from feature")
+
+## Create TIN from Layer Group
+1. Zoom in to the area where you want to create a TIN. To create a TIN for the full extent make sure to zoom out to the full extent of the inputs.
+2. Open HDEM toolbox
+3. Select the TIN Display tool
+4. Select the layer group that contains all the tin inputs. Note: there can't be a space in the layer group name. All point features will be mass points and all lines will be hard lines when creating the TIN surface.
+5. Select the elevation field (z) to use for the TIN. For production runs, this should be NAVD88_m. All features in the layer group must have this field name in the attribute table.
+6. Set the output name and location for the TIN.
+7. Optional: use a boundary polygon as a hard clip for the edges.
+
+![tin display](img/tindisplay.gif "Create TIN")
+
+## Export TIN to ASCII
+1. Select TIN to export (should be full extent TIN)
+2. Select a folder for the output location (should be empty)
+3. Tool will take some time to run since it converts the TIN to a raster, splits the raster into 25 chucks and then converts the raster chunks into ASCII format. 
