@@ -1,4 +1,4 @@
-# Steps to Create Parabolas in Channel
+# Steps to Generate Parabolas in Channel
 
 ## Inputs
 
@@ -12,7 +12,7 @@
 ## Install R packages
 Run the ```install_packages.R``` script to load plyr, dplyr, foreign & lazyeval R packages for the user's personal library. 
 
-## Run Tool
+## Generate Parabolas
 Open the Parabolas tool in the Historical DEM python toolbox. Parabolas will be generated at a regular interval between the inputs. 
 
-
+![make parabolas](img/generate_parabolas.png "Parabola Example")
